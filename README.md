@@ -38,3 +38,7 @@ From `PROJECT/frontend`, run `npm test` with Node.js 22.13+ for local data regre
 ## Project author
 
 Built by [Anurag Singh](https://github.com/singhanurag0317-bit).
+
+## Separate persistent sandbox
+
+A [local server preview](PROJECT/persistent-preview/) demonstrates shared records and server-side sessions with synthetic data. It does not replace the public static demo.
