@@ -76,10 +76,40 @@ export const getRoomsWithBeds = (): (Room & { beds: Bed[] })[] => {
 
 // ── STUDENTS ─────────────────────────────────────────────────────────────────
 export const getStudents = (): Student[] => get<Student>('hm_students');
-export const addStudent = (s: Omit<Student, 'id' | 'created_at'>): Student => {
-    const student: Student = { ...s, id: uid(), created_at: now() };
-    set('hm_students', [...getStudents(), student]); return student;
-};
+// Older demo accounts did not receive student records. Fill missing records
+// without changing existing assignments or enrollment status.
+export function syncStudentRegistrations(
+    users: Pick<Profile, 'id' | 'role' | 'created_at' | 'phone'>[],
+): Student[] {
+    const students = getStudents();
+    const existing = new Set(students.map(student => student.user_id));
+    const additions: Student[] = [];
+    for (const user of users) {
+        if (user.role !== 'STUDENT' || existing.has(user.id)) continue;
+        additions.push({
+            id: uid(),
+            user_id: user.id,
+            phone: user.phone,
+            join_date: user.created_at.slice(0, 10),
+            active: true,
+            created_at: user.created_at,
+        });
+        existing.add(user.id);
+    }
+    if (!additions.length) return students;
+    const updated = [...students, ...additions];
+    set('hm_students', updated);
+    return updated;
+}
+
+export function getStudentBed(userId: string) {
+    const student = getStudents().find(item => item.user_id === userId);
+    if (!student?.bed_id) return undefined;
+    for (const room of getRoomsWithBeds()) {
+        const bed = room.beds.find(item => item.id === student.bed_id);
+        if (bed) return { roomNumber: room.room_number, bedNumber: bed.bed_number };
+    }
+}
 export const updateStudent = (id: string, patch: Partial<Student>) =>
     set('hm_students', getStudents().map(s => s.id === id ? { ...s, ...patch } : s));
 

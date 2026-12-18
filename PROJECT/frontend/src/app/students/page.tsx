@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { useAuth } from '@/context/AuthContext';
-import { getStudents, updateStudent, getBeds, updateBed, getRoomsWithBeds, Student, Bed, Room } from '@/lib/store';
+import { syncStudentRegistrations, updateStudent, updateBed, getRoomsWithBeds, Student, Bed, Profile } from '@/lib/store';
 import { Users, Loader2, AlertCircle, X, UserCheck, UserX, Bed as BedIcon, Search } from 'lucide-react';
 
-interface StoredUser { id: string; name: string; email: string; role: string; }
+type StoredUser = Pick<Profile, 'id' | 'name' | 'email' | 'role' | 'phone' | 'created_at'>;
 
 interface StudentWithDetails extends Student {
   name: string; email: string;
@@ -27,7 +27,7 @@ export default function StudentsPage() {
   const getUserMap = (): Record<string, StoredUser> => {
     try {
       const users: StoredUser[] = JSON.parse(localStorage.getItem('hostel_users') || '[]');
-      return Object.fromEntries(users.map(u => [u.id, u]));
+      return Object.fromEntries((Array.isArray(users) ? users : []).filter(u => u && typeof u.id === 'string' && typeof u.created_at === 'string').map(u => [u.id, u]));
     } catch { return {}; }
   };
 
@@ -37,7 +37,7 @@ export default function StudentsPage() {
     const bedRoomMap: Record<string, { bed_number: string; room_number: string; floor: number }> = {};
     rooms.forEach(r => r.beds.forEach(b => { bedRoomMap[b.id] = { bed_number: b.bed_number, room_number: r.room_number, floor: r.floor }; }));
 
-    const raw = getStudents();
+    const raw = syncStudentRegistrations(Object.values(userMap));
     const enriched: StudentWithDetails[] = raw.map(s => ({
       ...s,
       name: userMap[s.user_id]?.name || 'Unknown',
@@ -45,7 +45,6 @@ export default function StudentsPage() {
       bedInfo: s.bed_id ? bedRoomMap[s.bed_id] : undefined,
     }));
     setStudents(enriched.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
-    setLoading(false);
   };
 
   const fetchAvailableBeds = () => {
@@ -55,7 +54,15 @@ export default function StudentsPage() {
     setAvailableBeds(free);
   };
 
-  useEffect(() => { if (isAdmin) { fetchStudents(); fetchAvailableBeds(); } else setLoading(false); }, [isAdmin]);
+  useEffect(() => {
+    try {
+      if (isAdmin) { fetchStudents(); fetchAvailableBeds(); }
+    } catch {
+      setError('Student records could not be read from browser storage.');
+    } finally {
+      setLoading(false);
+    }
+  }, [isAdmin]);
 
   const toggleStudentStatus = (id: string, active: boolean) => {
     updateStudent(id, { active: !active }); fetchStudents();
