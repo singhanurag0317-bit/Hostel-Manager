@@ -1,72 +1,59 @@
-# HostelManager - Real-Time Hostel Management System
+# Hostel Manager
 
-A modern, full-stack, real-time application designed for hostel administrators and students to manage room allocations, complaints, notices, and payments efficiently.
+Hostel Manager is a full-stack web app for hostel administrators and students. It brings room and bed assignments, complaints, notices, and rent tracking into one place.
 
-## 🚀 Features
+**Deployment:** [Hostel Manager on Vercel](https://hostel-manager-chi.vercel.app/)
 
-### For Administrators
-- **Dashboard**: Live statistics of occupancy, pending complaints, and monthly collections.
-- **Room Management**: Add/remove rooms and manage bed occupancy in real-time.
-- **Student Management**: Register students and assign them to available beds.
-- **Complaint Resolution**: View and respond to student complaints with live status updates.
-- **Notice Board**: Post urgent or normal priority notices that sync instantly to all users.
-- **Payment Tracking**: Monitor rent payments and filter by status (Paid/Pending/Overdue).
+## What it does
 
-### For Students
-- **Real-Time Notices**: Get instant updates on hostel announcements.
-- **Complaint Filing**: Raise issues and track the status of resolution.
-- **Profile Management**: View assigned room and bed details.
+| Administrators | Students |
+| --- | --- |
+| Track occupancy, room and bed assignments, and rent status. | View their assigned room and bed. |
+| Respond to complaints and publish notices. | File complaints, check their status, and read notices. |
 
-## 🛠 Tech Stack
+Rent tracking records payment status; it is not a payment checkout.
 
-- **Frontend**: Next.js 14 (App Router), React, Tailwind CSS, Lucide React.
-- **Backend/Database**: Supabase (PostgreSQL).
-- **Authentication**: Supabase Auth (Email/Password).
-- **Real-time**: Supabase Realtime (WebSockets) for instant UI updates.
+## Tech stack
 
-## 🚦 Getting Started
+- **Web app:** Next.js 16 (App Router), React, TypeScript, and Tailwind CSS.
+- **Data and authentication:** Supabase (PostgreSQL and email/password authentication).
+- **Realtime:** Supabase subscriptions update views when rooms, complaints, or notices change.
 
-### Prerequisites
-- Node.js (v18+)
-- Bun or NPM
+## Run locally
 
-### Setup
+You need Node.js 20.9 or newer, npm, and a Supabase project configured with the application schema and test accounts.
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd PROJECT
-   ```
+```bash
+git clone https://github.com/singhanurag0317-bit/Hostel-Manager.git
+cd Hostel-Manager/PROJECT/frontend
+npm install
+```
 
-2. **Frontend Configuration**
-   - Navigate to `PROJECT/frontend`.
-   - Create a `.env.local` file with your Supabase credentials:
-     ```env
-     NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-     NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-     ```
+Create `PROJECT/frontend/.env.local` with your Supabase project URL and client-side anon key:
 
-3. **Install Dependencies**
-   ```bash
-   cd PROJECT/frontend
-   npm install
-   ```
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
 
-4. **Run Development Server**
-   ```bash
-   npm run dev
-   ```
+Do not put a Supabase service-role key in a `NEXT_PUBLIC_` variable or commit your local environment file.
 
-## 🏗 Database Schema
+From `PROJECT/frontend`, start the app:
 
-The system uses the following core tables in Supabase:
-- `profiles`: User roles and personal info.
-- `rooms` & `beds`: Infrastructure mapping.
-- `students`: Enrollment and bed assignments.
-- `complaints`: Issue tracking.
-- `notices`: Communication board.
-- `rent`: Financial records.
+```bash
+npm run dev
+```
 
-## 🔄 Real-time Integration
+Open [http://localhost:3000](http://localhost:3000). To exercise the full workflows against a new Supabase project, set up the app’s tables, permissions, and test accounts first.
 
-The app uses `supabase.channel()` to subscribe to database changes. Any update to rooms, complaints, or notices in the database is automatically broadcasted to all active users without a page refresh.
+## Data model
+
+- `profiles`: user profiles and roles.
+- `rooms` and `beds`: room layout and occupancy.
+- `students`: student records and bed assignments.
+- `complaints` and `notices`: issue tracking and announcements.
+- `rent`: payment records and status.
+
+## Project author
+
+Built by [Anurag Singh](https://github.com/singhanurag0317-bit).
