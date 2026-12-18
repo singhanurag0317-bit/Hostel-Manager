@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { Profile } from '@/lib/store';
+import { Profile, syncStudentRegistrations } from '@/lib/store';
 
 interface AuthContextType {
   user: { id: string; email: string } | null;
@@ -86,9 +86,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.role === role)) {
       return { error: 'An account with this email already exists for this role' };
     }
-    const newUser: StoredUser = { id: `${role.toLowerCase()}-${Date.now()}`, name, email, password, phone, role, created_at: new Date().toISOString() };
+    const newUser: StoredUser = { id: crypto.randomUUID(), name, email, password, phone, role, created_at: new Date().toISOString() };
     users.push(newUser);
     setStoredUsers(users);
+    syncStudentRegistrations([newUser]);
     setSession(newUser);
     setUser({ id: newUser.id, email: newUser.email });
     setProfile({ id: newUser.id, name: newUser.name, email: newUser.email, role: newUser.role, phone: newUser.phone, created_at: newUser.created_at });

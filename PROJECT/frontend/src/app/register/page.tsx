@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { Building2, Mail, Lock, User, AlertCircle, Loader2, UserPlus, Shield, GraduationCap, Phone, AtSign } from 'lucide-react';
+import { Building2, Mail, Lock, User, AlertCircle, Loader2, UserPlus, Shield, GraduationCap } from 'lucide-react';
 
 export default function RegisterPage() {
     const { signUp } = useAuth();
@@ -30,9 +30,9 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="h-[100dvh] max-h-[100dvh] w-full flex flex-col justify-center overflow-hidden relative" style={{ background: '#0a0e1a' }}>
+        <div className="min-h-[100dvh] w-full flex flex-col justify-center overflow-x-clip relative py-3" style={{ background: '#0a0e1a' }}>
             {/* Background Effects */}
-            <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full" style={{ background: 'radial-gradient(ellipse, rgba(99, 102, 241, 0.12), transparent 70%)' }} />
                 <div className="absolute bottom-0 left-0 w-[500px] h-[400px] rounded-full" style={{ background: 'radial-gradient(ellipse, rgba(6, 182, 212, 0.08), transparent 70%)' }} />
             </div>
@@ -58,6 +58,9 @@ export default function RegisterPage() {
                         </div>
                     )}
 
+                    <p className="mb-4 rounded-lg border border-amber-300/30 bg-amber-400/10 p-2 text-sm text-amber-100">
+                        Browser-only demo. Passwords are stored unencrypted in this browser. Use made-up details and a unique dummy password.
+                    </p>
                     <form onSubmit={handleSubmit} className="space-y-4">
                         {/* Role Selection */}
                         <div>
@@ -121,18 +124,6 @@ export default function RegisterPage() {
                 </div>
             </div>
 
-            {/* Bottom Footer Section */}
-            <div className="pt-2 pb-2 text-center relative z-10 shrink-0">
-                <div className="flex items-center justify-center gap-6 flex-wrap">
-                    <a href="mailto:support@hostelmanager.com" className="flex items-center gap-2 text-xs text-slate-500 hover:text-indigo-400 transition-colors">
-                        <AtSign className="h-4 w-4 text-indigo-400/60" />support@hostelmanager.com
-                    </a>
-                    <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-xs text-slate-500 hover:text-emerald-400 transition-colors">
-                        <Phone className="h-4 w-4 text-emerald-400/60" />+91 98765 43210
-                    </a>
-                </div>
-            </div>
         </div>
     );
 }

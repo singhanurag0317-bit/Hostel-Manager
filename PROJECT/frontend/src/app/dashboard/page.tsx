@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { useAuth } from '@/context/AuthContext';
-import { getRoomsWithBeds, getComplaints, getNotices, getRents, Room, Complaint, Notice, Rent } from '@/lib/store';
+import { getRoomsWithBeds, getStudentBed, getComplaints, getNotices, getRents, Room, Complaint, Notice, Rent } from '@/lib/store';
 import { Home, Users, MessageSquare, Bell, CreditCard, ArrowRight, Loader2, Activity, Zap, BarChart3, BedDouble, AlertTriangle, CalendarCheck } from 'lucide-react';
 import Link from 'next/link';
 
@@ -16,6 +16,7 @@ export default function DashboardPage() {
   const [recentComplaints, setRecentComplaints] = useState<Complaint[]>([]);
   const [myComplaints, setMyComplaints] = useState(0);
   const [myPendingRent, setMyPendingRent] = useState(0);
+  const [myBed, setMyBed] = useState<ReturnType<typeof getStudentBed>>();
 
   useEffect(() => {
     const rooms = getRoomsWithBeds();
@@ -36,6 +37,7 @@ export default function DashboardPage() {
       setRecentNotices(notices.slice(0, 3));
     } else {
       setRecentNotices(notices.slice(0, 5));
+      setMyBed(profile ? getStudentBed(profile.id) : undefined);
       setMyComplaints(complaints.filter(c => c.student_id === profile?.id).length);
       setMyPendingRent(rents.filter(r => r.student_id === profile?.id && r.status === 'PENDING').reduce((s, r) => s + r.amount, 0));
     }
@@ -144,6 +146,7 @@ export default function DashboardPage() {
 
   const StudentDashboard = () => {
     const studentStats = [
+      { name: 'My Room', value: myBed ? `Room ${myBed.roomNumber}, Bed ${myBed.bedNumber}` : 'Not assigned', icon: BedDouble, cardClass: 'stat-card-blue', iconColor: 'text-blue-400' },
       { name: 'My Complaints', value: myComplaints.toString(), icon: MessageSquare, cardClass: 'stat-card-purple', iconColor: 'text-purple-400' },
       { name: 'Pending Rent', value: `₹${myPendingRent.toLocaleString()}`, icon: AlertTriangle, cardClass: myPendingRent > 0 ? 'stat-card-red' : 'stat-card-green', iconColor: myPendingRent > 0 ? 'text-rose-400' : 'text-emerald-400' },
       { name: 'Notices', value: recentNotices.length.toString(), icon: Bell, cardClass: 'stat-card-yellow', iconColor: 'text-amber-400' },
@@ -154,7 +157,7 @@ export default function DashboardPage() {
     ];
     return (
       <>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 mb-10">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-10">
           {studentStats.map((stat, i) => (
             <div key={stat.name} className={`${stat.cardClass} rounded-2xl p-5 transition-all duration-300 hover:scale-[1.02] animate-fade-in-up opacity-0`}
               style={{ animationDelay: `${i * 0.08}s`, animationFillMode: 'forwards' }}>
