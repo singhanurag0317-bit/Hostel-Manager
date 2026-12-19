@@ -1,5 +1,30 @@
 {
-    "installCommand": "cd PROJECT/frontend && npm install",
-    "buildCommand": "cd PROJECT/frontend && npm run build",
-    "outputDirectory": "PROJECT/frontend/out"
+  "installCommand": "npm ci && npm --prefix PROJECT/frontend ci",
+  "buildCommand": "cd PROJECT/frontend && npm run build",
+  "outputDirectory": "PROJECT/frontend/out",
+  "headers": [
+    {
+      "source": "/managed/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/managed",
+      "destination": "/managed/index.html"
+    }
+  ]
 }
