@@ -26,5 +26,18 @@
       "source": "/managed",
       "destination": "/managed/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "hostel-manager-chi\\.vercel\\.app"
+        }
+      ],
+      "destination": "/managed/",
+      "permanent": false
+    }
   ]
 }
