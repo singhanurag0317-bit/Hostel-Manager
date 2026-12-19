@@ -1,0 +1,9 @@
+:root { color-scheme: light; font: 16px system-ui,sans-serif; color:#172638; background:#f4f7fa; }
+main { max-width: 54rem; margin: auto; padding: 1rem; }
+section { background:white; padding:1rem; margin:.75rem 0; border:1px solid #cad6e0; border-radius:.5rem; }
+section h2 { margin-top:0; font-size:1.1rem; }
+input, select, button { font:inherit; max-width:100%; padding:.35rem; }
+button { background:#164a71; color:white; border:1px solid #164a71; border-radius:.25rem; padding:.5rem 1rem; cursor:pointer; }
+:focus-visible { outline: 3px solid #9a4c00; outline-offset: 3px; }
+[role=status] { color:#733b05; min-height:1.5rem; font-weight:600; }
+li { overflow-wrap:anywhere; margin-bottom:.3rem; }
