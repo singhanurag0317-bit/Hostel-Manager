@@ -22,9 +22,9 @@
     </g>
     <g fill="#deebf7" font-size="15">
       <text x="55" y="207">Assign Alice a bed in R-10.</text>
-      <text x="55" y="231">The bed cannot be assigned twice.</text>
+      <text x="55" y="231">One student per bed.</text>
       <text x="365" y="207">Alice sees R-10 in her account</text>
-      <text x="365" y="231">and reports a broken desk light.</text>
+      <text x="365" y="231">and reports a desk light issue.</text>
       <text x="675" y="207">The admin posts a resolution.</text>
       <text x="675" y="231">Alice sees the updated status.</text>
     </g>
