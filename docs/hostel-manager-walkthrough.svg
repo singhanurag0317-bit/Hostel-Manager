@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 328" width="960" height="328" role="img" aria-labelledby="title description">
+  <title id="title">Hostel Manager: from room assignment to complaint resolution</title>
+  <desc id="description">With fictional data, a hostel administrator assigns a bed in Room R-10. The student sees the assignment in their own account and reports a desk light issue. The administrator resolves it, and the student sees the updated status in a separate session.</desc>
+  <rect width="960" height="328" rx="24" fill="#101a2e"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="36" y="54" font-size="30" font-weight="700" fill="#f8fafc">One hostel, two roles, one shared record</text>
+    <text x="36" y="83" font-size="15" fill="#cbd5e1">HOSTEL MANAGER · ILLUSTRATED WORKFLOW · FICTIONAL DATA</text>
+    <g fill="#1e2d46" stroke="#39506b">
+      <rect x="36" y="112" width="268" height="156" rx="14"/>
+      <rect x="346" y="112" width="268" height="156" rx="14"/>
+      <rect x="656" y="112" width="268" height="156" rx="14"/>
+    </g>
+    <g fill="#99f6e4" font-size="13" font-weight="700">
+      <text x="55" y="141">01 · ADMIN</text>
+      <text x="365" y="141">02 · STUDENT</text>
+      <text x="675" y="141">03 · ADMIN → STUDENT</text>
+    </g>
+    <g fill="#fff" font-size="22" font-weight="700">
+      <text x="55" y="176">Assign a bed</text>
+      <text x="365" y="176">Report an issue</text>
+      <text x="675" y="176">Close the loop</text>
+    </g>
+    <g fill="#deebf7" font-size="15">
+      <text x="55" y="207">Assign Alice a bed in R-10.</text>
+      <text x="55" y="231">One student per bed.</text>
+      <text x="365" y="207">Alice sees R-10 in her account</text>
+      <text x="365" y="231">and reports a desk light issue.</text>
+      <text x="675" y="207">The admin posts a resolution.</text>
+      <text x="675" y="231">Alice sees the updated status.</text>
+    </g>
+    <g fill="none" stroke="#99f6e4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M315 190h20m-7-7 7 7-7 7"/>
+      <path d="M625 190h20m-7-7 7 7-7 7"/>
+    </g>
+    <text x="36" y="303" font-size="14" fill="#cbd5e1">Assignments and complaint status persist across sessions. Students see only their own records.</text>
+  </g>
+</svg>
