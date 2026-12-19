@@ -62,6 +62,11 @@ test('hosted release: setup, student and admin roles, conflicts and persistence'
   assert.equal(d.rent.length,0);
   assert.equal(d.students[0].room,null);
   assert.equal(d.notices.length,1);
+  const rotated=(await call('/rotate-code',{},independent)).value.accessCode;
+  assert.notEqual(rotated,student.accessCode);
+  await call('/dashboard',null,student.cookie,401);
+  await call('/login',{email:student.email,accessCode:student.accessCode},null,401,'192.0.2.4');
+  await call('/login',{email:student.email,accessCode:rotated},null,200,'192.0.2.4');
   await call('/logout',{},independent);
   await call('/dashboard',null,independent,401);
 });

@@ -9,6 +9,7 @@ function form(title,path,fields,done='Saved.'){
 function list(title,lines){add(content,'h2',title);const ul=add(content,'ul');for(const line of lines.length?lines:['None yet.'])add(ul,'li',line);}
 async function refresh(done=''){try{
 const d=await api('/dashboard');content.replaceChildren();msg.textContent=done;add(content,'p',d.user.name+' · '+d.user.role);form('Sign out','/logout',[],'Signed out.');
+form('Rotate my access code','/rotate-code',[],'New code issued. Other sessions were signed out.');
 list('Student records',d.students.map(x=>x.name+' · '+(x.active?'Active':'Inactive')+' · '+(x.room?'Room '+x.room+', bed '+x.bed_label:'Not assigned')));
 list('Complaints',d.complaints.map(x=>'#'+x.id+' · '+x.description+' · '+x.status+(x.response?' · '+x.response:'')));
 list('Notices',d.notices.map(x=>x.title+': '+x.message));list('Rent records',d.rent.map(x=>x.month+' · ₹'+x.amount+' · '+x.status));

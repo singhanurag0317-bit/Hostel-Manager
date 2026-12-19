@@ -14,7 +14,7 @@ export default {async fetch(req,env) {
  const out=(value,status=200,extra={})=>new Response(JSON.stringify(value),{status,headers:{...headers,...extra}});
  try {
  if(!db)fail(503,'Database connection is not configured.');
- if(!['/setup','/register','/login','/logout','/dashboard','/rooms','/assign','/student-status','/complaints','/complaint-response','/notices','/rent'].includes(path))fail(404,'Not found.');
+ if(!['/setup','/register','/login','/logout','/rotate-code','/dashboard','/rooms','/assign','/student-status','/complaints','/complaint-response','/notices','/rent'].includes(path))fail(404,'Not found.');
  if(!['GET','POST'].includes(method))fail(405,'Method not allowed.');
  const stmt=(q,...a)=>db.prepare(q).bind(...a), get=(q,...a)=>stmt(q,...a).first(), all=async(q,...a)=>(await stmt(q,...a).all()).results, run=(q,...a)=>stmt(q,...a).run();
  const token=req.headers.get('cookie')?.match(/(?:^|; *)hostel_session=([a-f0-9]{64})(?:;|$)/)?.[1];
@@ -59,6 +59,12 @@ export default {async fetch(req,env) {
  }
  if(!user)fail(401,'Sign in to continue.');
  if(method==='POST'&&path==='/logout'){await run('DELETE FROM sessions WHERE token=?',await hash(token));return out({ok:true},200,{'Set-Cookie':cookie('',0)});}
+ if(method==='POST'&&path==='/rotate-code'){
+  await rate();
+  const salt=hex(crypto.getRandomValues(new Uint8Array(16))),code=hex(crypto.getRandomValues(new Uint8Array(24))),digest=await hash(salt+code);
+  await db.batch([stmt('UPDATE users SET salt=?,digest=? WHERE id=?',salt,digest,user.id),stmt('DELETE FROM sessions WHERE user_id=? AND token<>?',user.id,await hash(token))]);
+  return out({accessCode:code});
+ }
  const admin=user.role==='admin', own=table=>admin?all('SELECT * FROM '+table+' ORDER BY id DESC'):all('SELECT * FROM '+table+' WHERE user_id=? ORDER BY id DESC',user.id);
 if(method==='GET'&&path==='/dashboard'){
 const s='SELECT s.user_id,u.name,s.active,s.bed,r.label AS room,b.label AS bed_label FROM students s JOIN users u ON u.id=s.user_id LEFT JOIN beds b ON b.id=s.bed LEFT JOIN rooms r ON r.id=b.room';
