@@ -4,6 +4,12 @@
 
 Access is by invitation. Use only fictional student data unless the operator explicitly approves real use. Existing browser-local records were not imported.
 
+## 60-second walkthrough
+
+[See the room assignment and complaint workflow](docs/hostel-manager-walkthrough.md). No account is needed to view the walkthrough.
+
+![Illustrated admin and student workflow using fictional data](docs/hostel-manager-walkthrough.svg)
+
 ## Architecture and setup
 
 - The hosted interface is served at `/managed/`. It calls a same-origin JSON API at `/api/hostel`.
