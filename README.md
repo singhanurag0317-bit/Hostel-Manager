@@ -1,8 +1,12 @@
 # Hostel Manager
 
-[Open Hostel Manager](https://hostel-manager-chi.vercel.app/) on its public Vercel address. The hosted app uses a Vercel Function and an independent Turso/libSQL database. Administrators manage rooms and beds, respond to complaints, post notices, and record rent status. Students can see their own assignment and rent, read notices, and file complaints. This app does not collect payments.
+Assign beds, manage complaints and track rent status in a shared hostel database. Administrators manage rooms and publish notices. Students can view their own assignment and rent status, read notices and file complaints. The app does not collect payments.
 
-Access is by invitation. Use only fictional student data unless the operator explicitly approves real use. Existing browser-local records were not imported.
+**[View the walkthrough](https://portfolio-i5bp.vercel.app/work/hostel-manager#walkthrough)** · [Sign in by invitation](https://hostel-manager-chi.vercel.app/) · [Role and assignment tests](PROJECT/hosted-release/application.test.mjs)
+
+**Stack** · Node.js, Vercel Functions and Turso/libSQL. The hosted database is independent of earlier browser-local records, which were not imported.
+
+Use only fictional student data unless the operator explicitly approves real use.
 
 ## 60-second walkthrough
 
